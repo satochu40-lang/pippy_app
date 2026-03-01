@@ -1,0 +1,39 @@
+<body>
+
+    <div class="pippy-box">
+        <div class="balloon">
+            <input type="text" id="note-input" placeholder="ここになにか書いてにゃ！" 
+                   style="border: none; outline: none; font-size: 1rem; color: #ff69b4; width: 180px; text-align: center;">
+        </div>
+        <br>
+        
+        <img src="cat ear.png" alt="猫耳Pippy" class="pippy-img">
+        <br>
+        
+        <button onclick="speak()">メモを読んでにゃ！</button>
+    </div>
+
+    <script>
+        function speak() {
+            // 入力欄の文字を読み取る
+            const input = document.getElementById('note-input');
+            const text = input.value;
+
+            // もし何も書いてなかったら
+            if (text === "") {
+                const emptyUttr = new SpeechSynthesisUtterance("なにか書いてほしいにゃ！");
+                emptyUttr.lang = 'ja-JP';
+                emptyUttr.pitch = 1.8;
+                window.speechSynthesis.speak(emptyUttr);
+                return;
+            }
+
+            const uttr = new SpeechSynthesisUtterance(text);
+            uttr.lang = 'ja-JP';
+            uttr.rate = 1.2;
+            uttr.pitch = 1.8;
+            window.speechSynthesis.speak(uttr);
+        }
+    </script>
+
+</body>
